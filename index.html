@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FFH4X VT</title>
+
+<style>
+
+body{
+margin:0;
+background:#111;
+height:200vh;
+font-family:Arial;
+color:white;
+}
+
+/* painel */
+
+#menu{
+position:fixed;
+top:120px;
+left:20px;
+width:300px;
+background:#000;
+border:2px solid red;
+border-radius:10px;
+box-shadow:0 0 15px red;
+z-index:9999;
+}
+
+/* topo arrastar */
+
+#topo{
+background:red;
+padding:10px;
+text-align:center;
+font-weight:bold;
+cursor:grab;
+}
+
+/* abas */
+
+.tabs{
+display:flex;
+}
+
+.tabs button{
+flex:1;
+background:#111;
+border:none;
+color:white;
+padding:8px;
+cursor:pointer;
+}
+
+.tabs button:hover{
+background:#222;
+}
+
+/* conteúdo */
+
+.conteudo{
+padding:10px;
+}
+
+.botao{
+width:100%;
+padding:8px;
+margin-top:6px;
+background:red;
+border:none;
+border-radius:5px;
+color:white;
+cursor:pointer;
+}
+
+.slider{
+width:100%;
+}
+
+#status{
+text-align:center;
+margin-top:8px;
+color:lime;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+
+<div id="topo">FFH4X VT</div>
+
+<div class="tabs">
+<button onclick="abrir('aim')">Aim</button>
+<button onclick="abrir('visual')">Visual</button>
+<button onclick="abrir('misc')">Misc</button>
+</div>
+
+<div class="conteudo">
+
+<div id="aim">
+
+<label>Sensibilidade</label>
+<input type="range" class="slider">
+
+<label>Assistência</label>
+<input type="range" class="slider">
+
+<button class="botao">Cabeça</button>
+<button class="botao">Pescoço</button>
+<button class="botao">Peito</button>
+
+</div>
+
+<div id="visual" style="display:none">
+
+<label>FOV</label>
+<input type="range" class="slider">
+
+<label>Brilho</label>
+<input type="range" class="slider">
+
+</div>
+
+<div id="misc" style="display:none">
+
+<button class="botao" id="inject">Iniciar</button>
+
+<div id="status"></div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* abas */
+
+function abrir(tab){
+
+document.getElementById("aim").style.display="none"
+document.getElementById("visual").style.display="none"
+document.getElementById("misc").style.display="none"
+
+document.getElementById(tab).style.display="block"
+
+}
+
+/* botão iniciar */
+
+let inject=document.getElementById("inject")
+let status=document.getElementById("status")
+let ativo=false
+
+inject.onclick=function(){
+
+if(!ativo){
+
+status.innerHTML="Carregando..."
+
+inject.disabled=true
+
+setTimeout(()=>{
+
+status.innerHTML="Pronto!"
+inject.disabled=false
+ativo=true
+
+},5000)
+
+}
+
+}
+
+/* arrastar com mouse e dedo */
+
+const menu = document.getElementById("menu")
+const topo = document.getElementById("topo")
+
+let offsetX = 0
+let offsetY = 0
+let arrastando = false
+
+topo.addEventListener("mousedown", iniciar)
+topo.addEventListener("touchstart", iniciar)
+
+document.addEventListener("mousemove", mover)
+document.addEventListener("touchmove", mover)
+
+document.addEventListener("mouseup", parar)
+document.addEventListener("touchend", parar)
+
+function iniciar(e){
+
+arrastando = true
+
+if(e.touches){
+offsetX = e.touches[0].clientX - menu.offsetLeft
+offsetY = e.touches[0].clientY - menu.offsetTop
+}else{
+offsetX = e.clientX - menu.offsetLeft
+offsetY = e.clientY - menu.offsetTop
+}
+
+}
+
+function mover(e){
+
+if(!arrastando) return
+
+let x,y
+
+if(e.touches){
+x = e.touches[0].clientX
+y = e.touches[0].clientY
+}else{
+x = e.clientX
+y = e.clientY
+}
+
+menu.style.left = (x - offsetX) + "px"
+menu.style.top = (y - offsetY) + "px"
+
+}
+
+function parar(){
+arrastando = false
+}
+
+</script>
+
+</body>
+</html>
